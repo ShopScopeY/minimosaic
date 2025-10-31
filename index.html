@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MiniMosaic — Micro Task Mosaic</title>
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#7c5cff; --muted:#94a3b8; --glass: rgba(255,255,255,0.03);
+      --radius:12px; --gap:14px; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    html,body{height:100%; margin:0; background:linear-gradient(180deg,var(--bg),#071022); color:#e6eef8;}
+    .app{max-width:1000px; margin:36px auto; padding:22px; background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); border-radius:16px; box-shadow: 0 6px 30px rgba(2,6,23,0.6);}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+    h1{font-size:18px;margin:0}
+    .controls{display:flex;gap:10px; align-items:center;}
+    form#addForm{display:flex;gap:8px; align-items:center}
+    input, select, button{background:var(--glass); border:1px solid rgba(255,255,255,0.03); padding:8px 10px; border-radius:10px; color:inherit}
+    button{cursor:pointer}
+    .mosaic{display:grid; grid-template-columns: repeat(auto-fill, minmax(180px,1fr)); gap:var(--gap); margin-top:16px}
+    .tile{background:var(--card); padding:12px; border-radius:12px; min-height:80px; display:flex; flex-direction:column; gap:10px; box-shadow: 0 4px 18px rgba(2,6,23,0.6);}
+    .tile .meta{display:flex; justify-content:space-between; font-size:12px; color:var(--muted)}
+    .sample{opacity:0.9}
+    .empty{padding:28px;text-align:center;color:var(--muted); border:1px dashed rgba(255,255,255,0.03); border-radius:10px}
+    footer{margin-top:18px; font-size:13px; color:var(--muted); text-align:center}
+    @media (max-width:520px){ .controls{flex-direction:column;align-items:stretch} form#addForm{flex-wrap:wrap} }
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header>
+      <h1>MiniMosaic — Micro Task Mosaic</h1>
+      <div class="controls">
+        <form id="addForm" onsubmit="return false;">
+          <input id="titleInput" placeholder="New task title" aria-label="Task title" />
+          <select id="colorInput" aria-label="Tile color">
+            <option value="#7c5cff" selected>Purple</option>
+            <option value="#ff7aa2">Pink</option>
+            <option value="#5ce1ad">Green</option>
+            <option value="#ffd166">Yellow</option>
+          </select>
+          <select id="priorityInput" aria-label="Priority">
+            <option value="low">Low</option>
+            <option value="med" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+          <button id="addBtn" type="button">Add</button>
+        </form>
+      </div>
+    </header>
+
+    <main>
+      <div id="mosaic" class="mosaic" aria-live="polite">
+        <div class="tile sample" draggable="true">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong>Sample Task</strong>
+            <span style="background:var(--accent); padding:6px 8px; border-radius:8px; font-size:12px">Med</span>
+          </div>
+          <div class="meta"><span>Due — none</span><span>Tap to edit</span></div>
+          <p style="margin:0;color:var(--muted);font-size:13px">This sample shows the mosaic layout. It isn't saved yet.</p>
+        </div>
+      </div>
+
+      <div id="emptyNotice" class="empty" style="display:none">No tasks yet — add one above ✨</div>
+    </main>
+
+    <footer>Made with ✨ • Drag tiles to reorder (coming soon) • Persisted with localStorage in later commits</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
